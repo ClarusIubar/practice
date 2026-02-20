@@ -2,7 +2,7 @@ name: Deploy Practice
 
 on:
   push:
-    branches: [ main ]
+    branches: [ test/deploy ]
 
 jobs:
   deploy:
@@ -16,5 +16,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=tang
+          command: pages deploy public --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }}
           packageManager: npm
